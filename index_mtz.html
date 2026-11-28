@@ -2,31 +2,41 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Малый зал | Технический паспорт</title>
     <style>
         :root {
             --primary: #C5A059;
-            --primary-hover: #B08D4A;
-            --bg-body: #FAF9F6;
-            --bg-dark: #2A2A2A;
-            --text-main: #333333;
-            --text-light: #F5F5F5;
-            --card-bg: #FFFFFF;
-            --border-color: #EAE8E3;
+            --primary-hover: #D4B475;
+            --primary-soft: rgba(197, 160, 89, 0.14);
+            --bg-body: #F7F5F0;
+            --bg-surface: #FFFFFF;
+            --bg-dark: #18181A;
+            --bg-footer: #101012;
+            --text-main: #232326;
+            --text-muted: #5C5C63;
+            --text-light: #F5F4F0;
+            --border-color: rgba(24, 24, 26, 0.09);
+            --gold-border: rgba(197, 160, 89, 0.28);
             --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: var(--font-main);
             background-color: var(--bg-body);
             color: var(--text-main);
             line-height: 1.6;
-            cursor: none;
             position: relative;
             min-height: 100vh;
             display: flex;
@@ -34,20 +44,42 @@
             overflow-x: hidden;
         }
 
+        body.custom-cursor-active,
+        body.custom-cursor-active a,
+        body.custom-cursor-active button,
+        body.custom-cursor-active .accordion-header {
+            cursor: none;
+        }
+
         /* --- КАСТОМНЫЙ КУРСОР (только для десктопа) --- */
-        .cursor-dot, .cursor-ring { display: none; }
+        .cursor-dot, .cursor-ring {
+            display: none;
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
         .cursor-dot {
-            width: 8px; height: 8px; background-color: var(--primary); border-radius: 50%;
-            position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            z-index: 9999;
         }
+
         .cursor-ring {
-            width: 40px; height: 40px; border: 1px solid rgba(197, 160, 89, 0.5); border-radius: 50%;
-            position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, border-color 0.2s, background-color 0.2s;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            z-index: 9998;
+            transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
         }
+
         .cursor-ring.hover {
-            width: 70px; height: 70px; border-color: var(--primary);
-            background-color: rgba(197, 160, 89, 0.1);
+            width: 64px;
+            height: 64px;
+            border-color: var(--primary);
+            background-color: rgba(197, 160, 89, 0.12);
         }
 
         /* --- ФОНОВЫЕ ПЫЛИНКИ --- */
@@ -58,24 +90,26 @@
             pointer-events: none;
             overflow: hidden;
         }
+
         .page-particle {
             position: absolute;
-            background: var(--primary);
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.28) 0%, rgba(197, 160, 89, 0) 70%);
             border-radius: 50%;
-            opacity: 0.15;
-            box-shadow: 0 0 10px 2px rgba(197, 160, 89, 0.3);
+            opacity: 0.35;
             animation: floatPageParticle linear infinite;
         }
+
         @keyframes floatPageParticle {
-            0% { transform: translateY(0) translateX(0); }
-            50% { transform: translateY(-80px) translateX(30px); }
-            100% { transform: translateY(-150px) translateX(0); opacity: 0; }
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            20% { opacity: 0.15; }
+            80% { opacity: 0.1; }
+            100% { transform: translateY(-140px) translateX(28px); opacity: 0; }
         }
 
         /* --- ШАПКА (HERO) --- */
         .hero {
             position: relative;
-            background-color: #1a1a1a;
+            background-color: #1A1A1D;
             color: var(--text-light);
             padding: 100px 20px 120px;
             text-align: center;
@@ -90,39 +124,44 @@
         .hero::before {
             content: '';
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: url('front_mtz.jpg') center center/cover no-repeat;
-            opacity: 0.85;
+            inset: 0;
+            background: url('front_mtz.jpg') center center / cover no-repeat;
+            opacity: 0.94;
             z-index: 0;
-            animation: heroBreathe 25s ease-in-out infinite alternate;
+            animation: heroBreathe 24s ease-in-out infinite alternate;
+            will-change: transform;
         }
 
         .hero::after {
             content: '';
             position: absolute;
-            top: -50%; left: -50%; right: -50%; bottom: -50%;
-            background: radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.15) 0%, rgba(0,0,0,0) 60%);
+            top: -40%;
+            left: -40%;
+            right: -40%;
+            bottom: -40%;
+            background: radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.14) 0%, rgba(0, 0, 0, 0) 62%);
             z-index: 1;
-            animation: theatricalLight 8s ease-in-out infinite alternate;
+            animation: theatricalLight 9s ease-in-out infinite alternate;
             pointer-events: none;
         }
 
         .hero-bg-gradient {
             position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.44) 100%);
             z-index: 2;
+            pointer-events: none;
         }
 
         .hero-content {
             position: relative;
             z-index: 3;
-            max-width: 900px;
+            max-width: 920px;
             margin: 0 auto;
         }
 
         .logo-container {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             display: flex;
             justify-content: center;
         }
@@ -130,173 +169,242 @@
         .logo-container img {
             height: 140px;
             width: auto;
-            mix-blend-mode: screen;
-            -webkit-mask-image: radial-gradient(circle, rgba(0,0,0,1) 5%, rgba(0,0,0,0) 75%);
-            mask-image: radial-gradient(circle, rgba(0,0,0,1) 5%, rgba(0,0,0,0) 75%);
-            filter: drop-shadow(0 0 15px rgba(0,0,0, 0.8));
+            display: block;
+            opacity: 0.85;
+            filter: sepia(100%) saturate(220%) hue-rotate(4deg) brightness(0.88) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.4));
         }
 
         .hero h1 {
-            font-size: 1.1rem;
+            font-size: 0.95rem;
             text-transform: uppercase;
-            letter-spacing: 4px;
-            color: #d1d1d1;
-            margin-bottom: 15px;
-            font-weight: 400;
+            letter-spacing: 3.5px;
+            color: #ECEAE4;
+            margin-bottom: 12px;
+            font-weight: 500;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
         }
 
         .hero h2 {
-            font-size: 3.5rem;
+            font-size: clamp(2.1rem, 4.5vw, 3.5rem);
             margin-bottom: 10px;
             font-weight: 300;
-            letter-spacing: 2px;
-            line-height: 1.1;
-            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+            letter-spacing: 2.5px;
+            line-height: 1.12;
+            text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
         }
 
         .hero p {
-            font-size: 1.3rem;
-            color: var(--primary);
-            font-weight: 400;
-            letter-spacing: 1px;
+            font-size: 1.15rem;
+            color: #E8CA89;
+            font-weight: 500;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-actions {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+            align-items: center;
         }
 
         .home-link {
-            display: inline-block;
-            margin-top: 20px;
-            color: #d1d1d1;
+            display: inline-flex;
+            align-items: center;
+            color: #ECEAE4;
             text-decoration: none;
             font-size: 0.9rem;
-            border-bottom: 1px dotted #d1d1d1;
-            transition: color 0.2s, border-color 0.2s;
-            padding: 8px 0;
+            border-bottom: 1px dotted rgba(236, 234, 228, 0.65);
+            transition: color 0.2s ease, border-color 0.2s ease;
+            padding: 6px 2px;
         }
 
         .home-link:hover {
-            color: var(--primary);
-            border-color: var(--primary);
+            color: #E8CA89;
+            border-color: #E8CA89;
+        }
+
+        .gallery-pill-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #F7F5F0;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(16, 16, 18, 0.42);
+            border: 1px solid rgba(232, 202, 137, 0.5);
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .gallery-pill-link:hover {
+            background: rgba(197, 160, 89, 0.28);
+            border-color: #E8CA89;
+            color: #ffffff;
         }
 
         /* --- БЫСТРЫЕ ЦИФРЫ --- */
         .quick-stats {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 15px;
             padding: 0 20px;
             max-width: 1100px;
+            width: 100%;
             margin: -50px auto 40px;
             position: relative;
-            z-index: 3;
+            z-index: 4;
         }
 
         .stat-card {
-            background: var(--card-bg);
-            padding: 20px 10px;
+            background: #FFFFFF;
+            padding: 20px 12px;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
             text-align: center;
-            flex: 1;
-            min-width: 170px;
             border: 1px solid var(--border-color);
             border-top: 4px solid var(--primary);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .stat-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+            box-shadow: 0 18px 38px rgba(16, 16, 18, 0.12);
         }
 
         .stat-card h3 {
-            font-size: 1.4rem;
+            font-size: 1.24rem;
             color: var(--bg-dark);
-            margin-bottom: 8px;
-            font-weight: 600;
-            white-space: nowrap;
+            margin-bottom: 6px;
+            font-weight: 700;
         }
 
         .stat-card span {
-            font-size: 0.75rem;
-            color: #777;
+            font-size: 0.74rem;
+            color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
             display: block;
-            white-space: nowrap;
+            line-height: 1.35;
         }
 
         /* --- КОНТЕЙНЕР --- */
         .container {
-            max-width: 900px;
+            max-width: 920px;
+            width: 100%;
             margin: 0 auto;
-            padding: 20px 20px 80px;
+            padding: 24px 20px 72px;
             position: relative;
             z-index: 3;
+            flex: 1;
+        }
+
+        .section-header-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 28px;
         }
 
         .section-title {
-            text-align: center;
-            margin-bottom: 40px;
-            font-size: 1.6rem;
-            font-weight: 300;
-            position: relative;
+            font-size: 1.45rem;
+            font-weight: 500;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             color: var(--bg-dark);
+            position: relative;
         }
 
         .section-title::after {
             content: '';
             display: block;
-            width: 40px;
+            width: 44px;
             height: 2px;
             background: var(--primary);
-            margin: 15px auto 0;
+            margin-top: 10px;
+        }
+
+        .accordion-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ctrl-btn {
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--gold-border);
+            border-radius: 8px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .ctrl-btn:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--bg-dark);
         }
 
         /* --- АККОРДЕОН --- */
         .accordion-item {
             background: var(--card-bg);
-            border-radius: 8px;
-            margin-bottom: 15px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-radius: 12px;
+            margin-bottom: 14px;
+            box-shadow: 0 6px 20px rgba(16, 16, 18, 0.04);
             border: 1px solid var(--border-color);
             overflow: hidden;
-            transition: all 0.3s ease;
+            transition: box-shadow 0.25s ease, border-color 0.25s ease;
         }
 
         .accordion-item:hover {
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-            border-color: rgba(197, 160, 89, 0.3);
+            box-shadow: 0 10px 26px rgba(16, 16, 18, 0.08);
+            border-color: rgba(197, 160, 89, 0.42);
         }
 
         .accordion-header {
-            padding: 22px 25px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            font-family: inherit;
+            padding: 20px 24px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 1.15rem;
-            font-weight: 500;
+            gap: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
             color: var(--bg-dark);
             background: var(--card-bg);
-            transition: background 0.3s, color 0.3s;
-            -webkit-tap-highlight-color: transparent;
+            transition: background-color 0.2s ease, color 0.2s ease;
         }
 
         .accordion-header:hover {
-            background: #FCFCFA;
+            background: #FCFAF6;
         }
 
         .accordion-item.active .accordion-header {
-            color: var(--primary);
+            color: #9A7734;
         }
 
         .accordion-header .icon {
-            font-size: 1.5rem;
+            font-size: 1.45rem;
+            font-weight: 400;
             color: var(--primary);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
             line-height: 1;
+            flex-shrink: 0;
         }
 
         .accordion-item.active .accordion-header .icon {
@@ -306,46 +414,24 @@
         .accordion-content {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-            background: #FCFCFA;
-        }
-
-        .accordion-item.active .accordion-content {
-            max-height: 2000px;
-        }
-
-        .content-inner {
-            padding: 0 25px 25px 25px;
-            border-top: 1px solid var(--border-color);
+            transition: max-height 0.45s cubic-bezier(0.25, 1, 0.5, 1);
             background: var(--card-bg);
         }
 
+        .accordion-item.active .accordion-content {
+            max-height: 2200px;
+        }
+
+        .content-inner {
+            padding: 4px 24px 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
         .content-inner p {
-            margin-bottom: 15px;
-            margin-top: 20px;
-            font-size: 1rem;
-            color: #444;
-        }
-
-        .content-inner ul {
-            list-style: none;
-            margin-bottom: 20px;
-        }
-
-        .content-inner ul li {
-            padding: 6px 0 6px 24px;
-            position: relative;
-            font-size: 0.95rem;
-            color: #555;
-        }
-
-        .content-inner ul li::before {
-            content: '•';
-            color: var(--primary);
-            font-size: 1.4rem;
-            position: absolute;
-            left: 0;
-            top: 2px;
+            margin-top: 16px;
+            margin-bottom: 12px;
+            font-size: 0.98rem;
+            color: #3A3A40;
         }
 
         /* --- КНОПКИ СКАЧИВАНИЯ --- */
@@ -353,37 +439,36 @@
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
-            margin-top: 20px;
+            margin-top: 18px;
         }
 
         .btn {
             display: inline-flex;
             align-items: center;
-            padding: 12px 22px;
+            padding: 11px 20px;
             background: var(--bg-dark);
             color: var(--text-light);
             text-decoration: none;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            transition: all 0.3s ease;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
             border: 1px solid var(--bg-dark);
             font-weight: 500;
             will-change: transform;
-            -webkit-tap-highlight-color: transparent;
         }
 
         .btn:hover {
-            background: var(--primary);
-            border-color: var(--primary);
+            background: #9A7734;
+            border-color: #9A7734;
             color: #fff;
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(197, 160, 89, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(154, 119, 52, 0.25);
         }
 
         .btn-outline {
             background: transparent;
             color: var(--bg-dark);
-            border: 1px solid #ccc;
+            border: 1px solid #C8C5BC;
         }
 
         .btn-outline:hover {
@@ -392,13 +477,15 @@
             border-color: var(--bg-dark);
         }
 
-        .btn-icon { margin-right: 10px; font-size: 1.1rem; }
+        .btn-icon {
+            margin-right: 9px;
+            font-size: 1rem;
+        }
 
-        /* Размер файла */
         .file-size {
-            font-size: 0.75rem;
-            color: #999;
-            margin-left: 8px;
+            font-size: 0.78rem;
+            opacity: 0.78;
+            margin-left: 7px;
             font-weight: 400;
             white-space: nowrap;
         }
@@ -406,7 +493,7 @@
         /* --- НИЖНЯЯ НАВИГАЦИЯ --- */
         .bottom-nav {
             text-align: center;
-            padding: 40px 20px 60px;
+            padding: 36px 20px 56px;
             border-top: 1px solid var(--border-color);
             position: relative;
             z-index: 3;
@@ -416,135 +503,206 @@
         .bottom-nav .home-link {
             color: var(--bg-dark);
             border-bottom: 1px dotted var(--primary);
-            font-size: 1rem;
-            padding: 10px 0;
-            display: inline-block;
+            font-size: 0.98rem;
+            font-weight: 500;
         }
 
         .bottom-nav .home-link:hover {
-            color: var(--primary);
+            color: #9A7734;
+            border-bottom-color: #9A7734;
         }
 
         /* --- ПОДВАЛ --- */
         footer {
             text-align: center;
-            padding: 50px 20px;
-            background: #1A1A1A;
-            color: #999;
+            padding: 56px 20px;
+            background: var(--bg-footer);
+            color: #A6A6AE;
             font-size: 0.9rem;
             position: relative;
             z-index: 3;
         }
 
-        footer p { margin-bottom: 10px; }
-
-        footer a {
-            color: var(--primary);
-            text-decoration: none;
-            transition: color 0.2s;
-            border-bottom: 1px dotted var(--primary);
+        footer p {
+            margin-bottom: 12px;
         }
 
-        footer a:hover { color: #fff; border-bottom: 1px solid #fff; }
+        .contact-row {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        footer a.email-link {
+            color: #E3C482;
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease;
+            border-bottom: 1px dotted rgba(227, 196, 130, 0.6);
+            padding-bottom: 2px;
+        }
+
+        footer a.email-link:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
+        .copy-email-btn {
+            background: rgba(197, 160, 89, 0.14);
+            color: #E3C482;
+            border: 1px solid rgba(197, 160, 89, 0.38);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .copy-email-btn:hover {
+            background: var(--primary);
+            color: #141416;
+            border-color: var(--primary);
+        }
 
         footer .copyright {
-            margin-top: 30px;
+            margin-top: 28px;
             font-size: 0.8rem;
-            color: #666;
+            color: #6B6B73;
             line-height: 1.8;
         }
 
-        /* --- АНИМАЦИИ --- */
         @keyframes heroBreathe {
             0% { transform: scale(1); }
-            100% { transform: scale(1.08); }
+            100% { transform: scale(1.06); }
         }
 
         @keyframes theatricalLight {
-            0% { opacity: 0.4; transform: scale(0.9); }
-            100% { opacity: 0.8; transform: scale(1.1); }
+            0% { opacity: 0.45; transform: scale(0.94); }
+            100% { opacity: 0.85; transform: scale(1.08); }
         }
 
-        /* --- АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ (max-width: 1024px) --- */
+        /* --- АДАПТИВНОСТЬ ДЛЯ ПЛАНШЕТОВ --- */
         @media (max-width: 1024px) {
-            .hero h2 { font-size: 3rem; }
-            .hero { padding: 80px 20px 100px; }
-            .quick-stats { margin-top: -40px; }
-            .stat-card { min-width: 160px; }
+            .quick-stats {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                margin-top: -40px;
+            }
+            .hero {
+                padding: 80px 20px 104px;
+            }
         }
 
-        /* --- АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ (max-width: 768px) --- */
+        /* --- АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ --- */
         @media (max-width: 768px) {
-            body { cursor: auto; }
-            .cursor-dot, .cursor-ring, .page-particles { display: none; }
+            body.custom-cursor-active,
+            body.custom-cursor-active a,
+            body.custom-cursor-active button,
+            body.custom-cursor-active .accordion-header {
+                cursor: auto;
+            }
 
-            .hero { padding: 60px 15px 80px; }
-            .hero h1 { font-size: 0.85rem; letter-spacing: 2px; }
-            .hero h2 { font-size: 2.2rem; letter-spacing: 1px; }
-            .hero p { font-size: 1.1rem; }
-            .logo-container img { height: 90px; }
-            
-            /* Плашки: строго 2 колонки */
+            .cursor-dot, .cursor-ring, .page-particles {
+                display: none !important;
+            }
+
+            .hero {
+                padding: 64px 16px 84px;
+            }
+            .hero h1 {
+                font-size: 0.8rem;
+                letter-spacing: 2px;
+            }
+            .hero p {
+                font-size: 0.98rem;
+            }
+            .logo-container img {
+                height: 86px;
+            }
+
             .quick-stats {
-                margin-top: -40px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                margin: -40px auto 30px;
                 gap: 10px;
                 padding: 0 15px;
             }
             .stat-card {
-                min-width: 45%;
-                padding: 15px 10px;
-                flex: 1 1 45%;
+                padding: 14px 10px;
             }
-            .stat-card h3 { font-size: 1.2rem; }
-            .stat-card span { font-size: 0.65rem; }
+            .stat-card h3 {
+                font-size: 1.08rem;
+            }
+            .stat-card span {
+                font-size: 0.66rem;
+            }
 
-            /* Контейнер и Аккордеон */
-            .container { padding: 10px 15px 60px; }
-            .section-title { font-size: 1.3rem; margin-bottom: 30px; }
-            
+            .container {
+                padding: 16px 16px 56px;
+            }
+            .section-title {
+                font-size: 1.2rem;
+                letter-spacing: 1.8px;
+            }
+
             .accordion-header {
                 font-size: 1rem;
-                padding: 18px 20px;
+                padding: 17px 18px;
             }
-            .accordion-header .icon { font-size: 1.3rem; }
-            
-            .content-inner { padding: 0 20px 20px 20px; }
-            .content-inner p { font-size: 0.95rem; }
+            .content-inner {
+                padding: 4px 18px 20px;
+            }
+            .content-inner p {
+                font-size: 0.93rem;
+            }
 
-            /* Кнопки скачивания: на всю ширину */
-            .download-group { flex-direction: column; gap: 10px; }
+            .download-group {
+                flex-direction: column;
+                gap: 10px;
+            }
             .btn {
                 width: 100%;
                 justify-content: center;
-                padding: 14px 20px;
-                font-size: 0.95rem;
+                padding: 13px 18px;
+                font-size: 0.92rem;
             }
             .file-size {
                 display: block;
                 margin-left: 0;
-                margin-top: 4px;
+                margin-top: 3px;
                 text-align: center;
             }
         }
 
-        /* --- САМЫЕ УЗКИЕ ЭКРАНЫ (max-width: 380px) --- */
+        /* --- САМЫЕ УЗКИЕ ЭКРАНЫ --- */
         @media (max-width: 380px) {
-            .hero h2 { font-size: 1.9rem; }
-            .stat-card { min-width: 100%; flex: 1 1 100%; }
+            .quick-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
 <body>
 
     <!-- Фоновые пылинки -->
-    <div class="page-particles" id="pageParticles"></div>
+    <div class="page-particles" id="pageParticles" aria-hidden="true"></div>
 
     <!-- Кастомный курсор -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
     <!-- ШАПКА -->
-    <div class="hero">
+    <header class="hero">
         <div class="hero-bg-gradient"></div>
         <div class="hero-content">
             <div class="logo-container">
@@ -553,12 +711,15 @@
             <h1>Культурный духовно-просветительский центр</h1>
             <h2>МАЛЫЙ ТЕАТРАЛЬНЫЙ ЗАЛ</h2>
             <p>Технический паспорт зала</p>
-            <a href="index.html" class="home-link">← На главную (выбор зала)</a>
+            <div class="hero-actions">
+                <a href="index.html" class="home-link">← На главную (выбор зала)</a>
+                <a href="gallery_mtz.html" class="gallery-pill-link">▣ Фотогалерея зала (60 фото)</a>
+            </div>
         </div>
-    </div>
+    </header>
 
     <!-- БЫСТРЫЕ ЦИФРЫ -->
-    <div class="quick-stats">
+    <section class="quick-stats" aria-label="Ключевые показатели зала">
         <div class="stat-card">
             <h3>100 мест</h3>
             <span>Зрительский подиум</span>
@@ -576,26 +737,32 @@
             <span>Лазерный проектор</span>
         </div>
         <div class="stat-card">
-            <h3>4,57 х 3,43 м</h3>
+            <h3>4,57 × 3,43 м</h3>
             <span>Проекционный экран</span>
         </div>
-    </div>
+    </section>
 
     <!-- ОСНОВНОЙ КОНТЕНТ -->
-    <div class="container">
-        <h2 class="section-title">Технические разделы</h2>
+    <main class="container">
+        <div class="section-header-row">
+            <h2 class="section-title">Технические разделы</h2>
+            <div class="accordion-controls">
+                <button type="button" class="ctrl-btn" id="expandAllBtn">Раскрыть все</button>
+                <button type="button" class="ctrl-btn" id="collapseAllBtn">Свернуть все</button>
+            </div>
+        </div>
 
         <!-- 1. Звук -->
         <div class="accordion-item">
-            <div class="accordion-header">
+            <button type="button" class="accordion-header" aria-expanded="false">
                 <span>1. Звуковое оборудование</span>
-                <span class="icon">+</span>
-            </div>
+                <span class="icon" aria-hidden="true">+</span>
+            </button>
             <div class="accordion-content">
                 <div class="content-inner">
                     <p>Управление расположено на технической галерее. Микшерный пульт: Behringer X32 Compact. Радиосистемы. Акустика стерео: dB Technologies LVX P10 (до 8 шт), активный сабвуфер Yamaha DXS 18, оборудование по запросу.</p>
                     <div class="download-group">
-                        <a href="files_mtz/02-1-Kovcheg_SmallHall_Audio_Specs_RU.pdf" class="btn magnetic" target="_blank" rel="noopener">
+                        <a href="files_mtz/02-1-Kovcheg_SmallHall_Audio_Specs_RU.pdf" class="btn magnetic" target="_blank" rel="noopener noreferrer">
                             <span class="btn-icon">⬇</span> Скачать спецификацию (PDF) <span class="file-size"></span>
                         </a>
                     </div>
@@ -605,21 +772,21 @@
 
         <!-- 2. Свет -->
         <div class="accordion-item">
-            <div class="accordion-header">
+            <button type="button" class="accordion-header" aria-expanded="false">
                 <span>2. Световое оборудование</span>
-                <span class="icon">+</span>
-            </div>
+                <span class="icon" aria-hidden="true">+</span>
+            </button>
             <div class="accordion-content">
                 <div class="content-inner">
                     <p>Управление на технической галерее MA Lighting grandMA2 (command wing + стационарный ПК с ПО grandMA2 onPC). Приборы: LED Profile Spot Eurolite (6), Wash JB Systems (8), Spot Showtec Phantom (4), Mini B LightCraft (4), Slim PAR (2), HAZE Antari HZ-500 (1).</p>
                     <div class="download-group">
-                        <a href="files_mtz/02-2-Kovcheg_SmallHall_Light_Specs_RU.pdf" class="btn magnetic" target="_blank" rel="noopener">
+                        <a href="files_mtz/02-2-Kovcheg_SmallHall_Light_Specs_RU.pdf" class="btn magnetic" target="_blank" rel="noopener noreferrer">
                             <span class="btn-icon">⬇</span> Спецификация по свету (PDF) <span class="file-size"></span>
                         </a>
-                        <a href="files_mtz/02-2-A-Kovcheg_SmallHall_Light_Plot_RU.pdf" class="btn btn-outline magnetic" target="_blank" rel="noopener">
+                        <a href="files_mtz/02-2-A-Kovcheg_SmallHall_Light_Plot_RU.pdf" class="btn btn-outline magnetic" target="_blank" rel="noopener noreferrer">
                             <span class="btn-icon">⬇</span> Light Plot (PDF) <span class="file-size"></span>
                         </a>
-                        <a href="files_mtz/02-2-B-Kovcheg_SmallHall_DMX_Addresses_RU.pdf" class="btn btn-outline magnetic" target="_blank" rel="noopener">
+                        <a href="files_mtz/02-2-B-Kovcheg_SmallHall_DMX_Addresses_RU.pdf" class="btn btn-outline magnetic" target="_blank" rel="noopener noreferrer">
                             <span class="btn-icon">⬇</span> DMX-адреса приборов (PDF) <span class="file-size"></span>
                         </a>
                     </div>
@@ -629,15 +796,15 @@
 
         <!-- 3. Видео -->
         <div class="accordion-item">
-            <div class="accordion-header">
+            <button type="button" class="accordion-header" aria-expanded="false">
                 <span>3. Видеопроекционное оборудование</span>
-                <span class="icon">+</span>
-            </div>
+                <span class="icon" aria-hidden="true">+</span>
+            </button>
             <div class="accordion-content">
                 <div class="content-inner">
                     <p>Управление на технической галерее. Проектор Optoma ZU820TST (лазерный, 8200 ANSI). Моторизованный экран Lumien Master Control (343 × 457 см). Управление: Apple Mac mini Pro M2, ПО Resolume Arena.</p>
                     <div class="download-group">
-                        <a href="files_mtz/02-3-Kovcheg_SmallHall_Video_Specs_RU.pdf" class="btn magnetic" target="_blank" rel="noopener">
+                        <a href="files_mtz/02-3-Kovcheg_SmallHall_Video_Specs_RU.pdf" class="btn magnetic" target="_blank" rel="noopener noreferrer">
                             <span class="btn-icon">⬇</span> Скачать спецификацию (PDF) <span class="file-size"></span>
                         </a>
                     </div>
@@ -647,10 +814,10 @@
 
         <!-- 4. Фотогалерея -->
         <div class="accordion-item">
-            <div class="accordion-header">
+            <button type="button" class="accordion-header" aria-expanded="false">
                 <span>4. Техническая фотогалерея зала</span>
-                <span class="icon">+</span>
-            </div>
+                <span class="icon" aria-hidden="true">+</span>
+            </button>
             <div class="accordion-content">
                 <div class="content-inner">
                     <p>Смотрите технические возможности Малого театрального зала.</p>
@@ -662,8 +829,7 @@
                 </div>
             </div>
         </div>
-
-    </div>
+    </main>
 
     <!-- НИЖНЯЯ ССЫЛКА НА ГЛАВНУЮ -->
     <div class="bottom-nav">
@@ -673,8 +839,11 @@
     <!-- ПОДВАЛ -->
     <footer>
         <p>По вопросам технического согласования обращайтесь к техническому директору</p>
-        <p><a href="mailto:kovcheg.teh.otdel@gmail.com">kovcheg.teh.otdel@gmail.com</a></p>
-        
+        <div class="contact-row">
+            <a class="email-link" href="mailto:kovcheg.teh.otdel@gmail.com">kovcheg.teh.otdel@gmail.com</a>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn">Копировать</button>
+        </div>
+
         <div class="copyright">
             © 2026 Константин Леонидович Карманов<br>
             Все права защищены.
@@ -685,45 +854,49 @@
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-            // 1. Кастомный курсор (только для ПК)
-            if (!isTouchDevice) {
+            // 1. Кастомный курсор и магнитные кнопки (только для ПК)
+            if (!isTouchDevice && !prefersReducedMotion) {
                 const cursorDot = document.getElementById('cursorDot');
                 const cursorRing = document.getElementById('cursorRing');
-                cursorDot.style.display = 'block';
-                cursorRing.style.display = 'block';
+                if (cursorDot && cursorRing) {
+                    document.body.classList.add('custom-cursor-active');
+                    cursorDot.style.display = 'block';
+                    cursorRing.style.display = 'block';
 
-                const links = document.querySelectorAll('a, .accordion-header');
-                let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+                    const links = document.querySelectorAll('a, button, .accordion-header');
+                    let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
 
-                document.addEventListener('mousemove', (e) => {
-                    mouseX = e.clientX; mouseY = e.clientY;
-                    cursorDot.style.left = mouseX + 'px';
-                    cursorDot.style.top = mouseY + 'px';
-                });
+                    document.addEventListener('mousemove', (e) => {
+                        mouseX = e.clientX;
+                        mouseY = e.clientY;
+                        cursorDot.style.left = mouseX + 'px';
+                        cursorDot.style.top = mouseY + 'px';
+                    });
 
-                function animateRing() {
-                    ringX += (mouseX - ringX) * 0.15;
-                    ringY += (mouseY - ringY) * 0.15;
-                    cursorRing.style.left = ringX + 'px';
-                    cursorRing.style.top = ringY + 'px';
-                    requestAnimationFrame(animateRing);
+                    function animateRing() {
+                        ringX += (mouseX - ringX) * 0.16;
+                        ringY += (mouseY - ringY) * 0.16;
+                        cursorRing.style.left = ringX + 'px';
+                        cursorRing.style.top = ringY + 'px';
+                        requestAnimationFrame(animateRing);
+                    }
+                    animateRing();
+
+                    links.forEach(link => {
+                        link.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
+                        link.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
+                    });
                 }
-                animateRing();
 
-                links.forEach(link => {
-                    link.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
-                    link.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
-                });
-
-                // Магнитные кнопки (только для ПК)
                 const magneticBtns = document.querySelectorAll('.magnetic');
                 magneticBtns.forEach(btn => {
                     btn.addEventListener('mousemove', (e) => {
                         const rect = btn.getBoundingClientRect();
                         const x = e.clientX - rect.left - rect.width / 2;
                         const y = e.clientY - rect.top - rect.height / 2;
-                        btn.style.transform = `translate(${x * 0.3}px, ${y * 0.3}px)`;
+                        btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
                     });
                     btn.addEventListener('mouseleave', () => {
                         btn.style.transform = 'translate(0, 0)';
@@ -731,88 +904,114 @@
                 });
             }
 
-            // 2. Аккордеон
-            const headers = document.querySelectorAll('.accordion-header');
-            headers.forEach(header => {
-                header.addEventListener('click', function() {
-                    const item = this.parentElement;
-                    item.classList.toggle('active');
+            // 2. Аккордеон + кнопки Раскрыть / Свернуть все
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                if (!header) return;
+                header.addEventListener('click', () => {
+                    const isActive = item.classList.toggle('active');
+                    header.setAttribute('aria-expanded', String(isActive));
                 });
             });
 
-            // 3. Фоновые пылинки (только для ПК)
-            if (!isTouchDevice) {
+            const expandAllBtn = document.getElementById('expandAllBtn');
+            const collapseAllBtn = document.getElementById('collapseAllBtn');
+
+            if (expandAllBtn) {
+                expandAllBtn.addEventListener('click', () => {
+                    accordionItems.forEach(item => {
+                        item.classList.add('active');
+                        const header = item.querySelector('.accordion-header');
+                        if (header) header.setAttribute('aria-expanded', 'true');
+                    });
+                });
+            }
+
+            if (collapseAllBtn) {
+                collapseAllBtn.addEventListener('click', () => {
+                    accordionItems.forEach(item => {
+                        item.classList.remove('active');
+                        const header = item.querySelector('.accordion-header');
+                        if (header) header.setAttribute('aria-expanded', 'false');
+                    });
+                });
+            }
+
+            // 3. Фоновые пылинки (только для ПК без reduced-motion)
+            if (!isTouchDevice && !prefersReducedMotion) {
                 const pageParticlesContainer = document.getElementById('pageParticles');
-                const pageParticleCount = 30;
-                for (let i = 0; i < pageParticleCount; i++) {
-                    const particle = document.createElement('div');
-                    particle.classList.add('page-particle');
-                    const size = Math.random() * 5 + 1;
-                    particle.style.width = `${size}px`;
-                    particle.style.height = `${size}px`;
-                    particle.style.left = `${Math.random() * 100}%`;
-                    particle.style.top = `${Math.random() * 100}%`;
-                    const duration = Math.random() * 25 + 15;
-                    particle.style.animationDuration = `${duration}s`;
-                    particle.style.animationDelay = `${Math.random() * 10}s`;
-                    pageParticlesContainer.appendChild(particle);
+                if (pageParticlesContainer) {
+                    const pageParticleCount = 24;
+                    for (let i = 0; i < pageParticleCount; i++) {
+                        const particle = document.createElement('div');
+                        particle.classList.add('page-particle');
+                        const size = Math.random() * 4.5 + 1.5;
+                        particle.style.width = `${size}px`;
+                        particle.style.height = `${size}px`;
+                        particle.style.left = `${Math.random() * 100}%`;
+                        particle.style.top = `${Math.random() * 100}%`;
+                        const duration = Math.random() * 22 + 14;
+                        particle.style.animationDuration = `${duration}s`;
+                        particle.style.animationDelay = `${Math.random() * 10}s`;
+                        pageParticlesContainer.appendChild(particle);
+                    }
                 }
             }
 
-            // 4. Плавное появление с легким размытием
-            const observerOptions = { threshold: 0.1 };
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.style.opacity = '1';
-                        entry.target.style.transform = 'translateY(0)';
-                        entry.target.style.filter = 'blur(0)';
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, observerOptions);
-
-            const elementsToAnimate = document.querySelectorAll('.stat-card, .accordion-item');
-            elementsToAnimate.forEach((el) => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(20px)';
-                el.style.filter = 'blur(4px)';
-                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease';
-                observer.observe(el);
-            });
-
-            // 5. Автоматическое определение размера PDF-файлов
+            // 4. Автоматическое определение размера PDF-файлов
             const pdfLinks = document.querySelectorAll('.btn[href$=".pdf"]');
             pdfLinks.forEach(link => {
-                const url = link.href;
+                const url = link.getAttribute('href');
                 const sizeSpan = link.querySelector('.file-size');
-                if (!sizeSpan) return;
+                if (!url || !sizeSpan) return;
 
                 fetch(url, { method: 'HEAD' })
                     .then(response => {
                         if (!response.ok) return;
                         const contentLength = response.headers.get('Content-Length');
-                        if (contentLength) {
-                            const bytes = parseInt(contentLength);
-                            let sizeText;
+                        if (!contentLength) return;
+                        const bytes = parseInt(contentLength, 10);
+                        if (Number.isNaN(bytes)) return;
 
-                            if (bytes >= 1024 * 1024) {
-                                // Если файл больше или равен 1 МБ — показываем в МБ
-                                sizeText = (bytes / (1024 * 1024)).toFixed(1) + ' МБ';
-                            } else {
-                                // Если меньше 1 МБ — показываем в КБ
-                                sizeText = Math.round(bytes / 1024) + ' КБ';
-                            }
+                        const sizeText = bytes >= 1024 * 1024
+                            ? (bytes / (1024 * 1024)).toFixed(1) + ' МБ'
+                            : Math.round(bytes / 1024) + ' КБ';
 
-                            sizeSpan.textContent = `(${sizeText})`;
-                        }
+                        sizeSpan.textContent = `(${sizeText})`;
                     })
-                    .catch(() => {
-                        // Если не удалось получить размер — просто молчим
-                    });
+                    .catch(() => {});
             });
+
+            // 5. Копирование почты технического директора
+            const copyBtn = document.getElementById('copyEmailBtn');
+            const emailText = 'kovcheg.teh.otdel@gmail.com';
+            if (copyBtn) {
+                copyBtn.addEventListener('click', async () => {
+                    const originalLabel = 'Копировать';
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(emailText);
+                        } else {
+                            const tempInput = document.createElement('input');
+                            tempInput.value = emailText;
+                            document.body.appendChild(tempInput);
+                            tempInput.select();
+                            document.execCommand('copy');
+                            document.body.removeChild(tempInput);
+                        }
+                        copyBtn.textContent = 'Скопировано';
+                    } catch (_) {
+                        copyBtn.textContent = 'Не удалось';
+                    }
+                    setTimeout(() => {
+                        copyBtn.textContent = originalLabel;
+                    }, 1800);
+                });
+            }
         });
     </script>
+
     <!-- Поиск по техническим документам -->
     <script src="search.js" defer></script>
 </body>
