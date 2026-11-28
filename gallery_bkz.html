@@ -2,31 +2,40 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Большой зал | Фотогалерея</title>
     <style>
         :root {
             --primary: #C5A059;
-            --primary-hover: #B08D4A;
-            --bg-body: #FAF9F6;
-            --bg-dark: #2A2A2A;
-            --text-main: #333333;
-            --text-light: #F5F5F5;
-            --card-bg: #FFFFFF;
-            --border-color: #EAE8E3;
+            --primary-hover: #D4B475;
+            --primary-soft: rgba(197, 160, 89, 0.14);
+            --bg-body: #F7F5F0;
+            --bg-surface: #FFFFFF;
+            --bg-dark: #18181A;
+            --text-main: #232326;
+            --text-muted: #5C5C63;
+            --text-light: #F5F4F0;
+            --border-color: rgba(24, 24, 26, 0.09);
+            --gold-border: rgba(197, 160, 89, 0.28);
             --font-main: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-        html { scroll-behavior: smooth; }
+        html {
+            scroll-behavior: smooth;
+        }
 
         body {
             font-family: var(--font-main);
             background-color: var(--bg-body);
             color: var(--text-main);
             line-height: 1.6;
-            cursor: none;
             position: relative;
             min-height: 100vh;
             display: flex;
@@ -34,28 +43,49 @@
             overflow-x: hidden;
         }
 
+        body.custom-cursor-active,
+        body.custom-cursor-active a,
+        body.custom-cursor-active button,
+        body.custom-cursor-active .gallery-item {
+            cursor: none;
+        }
+
         /* --- КАСТОМНЫЙ КУРСОР --- */
+        .cursor-dot, .cursor-ring {
+            display: none;
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+
         .cursor-dot {
-            width: 8px; height: 8px; background-color: var(--primary); border-radius: 50%;
-            position: fixed; pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-            display: none;
+            width: 8px;
+            height: 8px;
+            background-color: var(--primary);
+            z-index: 9999;
         }
+
         .cursor-ring {
-            width: 40px; height: 40px; border: 1px solid rgba(197, 160, 89, 0.5); border-radius: 50%;
-            position: fixed; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, border-color 0.2s, background-color 0.2s;
-            display: none;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            z-index: 9998;
+            transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
         }
+
         .cursor-ring.hover {
-            width: 70px; height: 70px; border-color: var(--primary);
-            background-color: rgba(197, 160, 89, 0.1);
+            width: 64px;
+            height: 64px;
+            border-color: var(--primary);
+            background-color: rgba(197, 160, 89, 0.12);
         }
 
         /* --- ШАПКА ГАЛЕРЕИ --- */
         .gallery-hero {
-            background: var(--bg-body);
+            background: linear-gradient(180deg, #FBF9F5 0%, var(--bg-body) 100%);
             color: var(--text-main);
-            padding: 60px 20px 40px;
+            padding: 58px 20px 38px;
             text-align: center;
             position: relative;
             border-bottom: 1px solid var(--border-color);
@@ -63,39 +93,52 @@
         }
 
         .gallery-hero h1 {
-            font-size: 1.1rem;
-            font-weight: 400;
-            letter-spacing: 4px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            letter-spacing: 3.5px;
             text-transform: uppercase;
-            color: #777;
-            margin-bottom: 15px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
         }
 
         .gallery-hero h2 {
-            font-size: 3.5rem;
+            font-size: clamp(2.1rem, 4.5vw, 3.4rem);
             font-weight: 300;
             letter-spacing: 2px;
-            line-height: 1.1;
+            line-height: 1.12;
             text-transform: uppercase;
             color: var(--bg-dark);
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .gallery-subtitle {
-            font-size: 1rem;
-            color: var(--primary);
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #9A7734;
             text-transform: uppercase;
-            letter-spacing: 3px;
-            margin-bottom: 20px;
+            letter-spacing: 2.5px;
+            margin-bottom: 18px;
         }
 
-        /* Контейнер для верхних ссылок */
+        .gallery-meta {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #7D6027;
+            background: var(--primary-soft);
+            border: 1px solid var(--gold-border);
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
         .nav-links {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 10px;
-            margin-top: 20px;
+            justify-content: center;
+            gap: 14px 24px;
+            margin-top: 16px;
         }
 
         .back-link {
@@ -104,20 +147,24 @@
             color: var(--bg-dark);
             text-decoration: none;
             font-size: 0.9rem;
+            font-weight: 500;
             border-bottom: 1px dotted var(--primary);
-            transition: color 0.2s, border-color 0.2s;
+            padding-bottom: 2px;
+            transition: color 0.2s ease, border-color 0.2s ease;
         }
 
         .back-link:hover {
-            color: var(--primary);
-            border-color: var(--primary);
+            color: #9A7734;
+            border-color: #9A7734;
         }
 
         /* --- СЕТКА МИНИАТЮР --- */
         .gallery-grid {
-            max-width: 1300px;
+            flex: 1;
+            max-width: 1320px;
+            width: 100%;
             margin: 0 auto;
-            padding: 50px 20px 80px;
+            padding: 44px 20px 72px;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             gap: 18px;
@@ -128,57 +175,60 @@
         .gallery-item {
             position: relative;
             overflow: hidden;
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            background: #eee;
+            background: #EAE7E0;
             aspect-ratio: 4 / 3;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            opacity: 0;
-            transform: translateY(30px);
-            filter: blur(5px);
+            box-shadow: 0 6px 18px rgba(16, 16, 18, 0.06);
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
         }
 
-        .gallery-item.revealed {
+        .gallery-item.reveal-init {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.45s ease, transform 0.45s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .gallery-item.reveal-init.revealed {
             opacity: 1;
             transform: translateY(0);
-            filter: blur(0);
-            transition: opacity 0.6s ease, transform 0.6s ease, filter 0.6s ease;
         }
 
-        .gallery-item::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border: 2px solid transparent;
-            border-radius: 8px;
-            background: linear-gradient(135deg, rgba(197,160,89,0) 0%, rgba(197,160,89,0.8) 50%, rgba(197,160,89,0) 100%) border-box;
-            -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-            z-index: 2;
+        .gallery-item:hover {
+            box-shadow: 0 16px 34px rgba(16, 16, 18, 0.14);
+            border-color: rgba(197, 160, 89, 0.65);
         }
-
-        .gallery-item:hover { box-shadow: 0 15px 35px rgba(0,0,0,0.15); }
-        .gallery-item:hover::after { opacity: 1; }
 
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             display: block;
-            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
             will-change: transform;
+        }
+
+        .photo-num-badge {
+            position: absolute;
+            right: 10px;
+            bottom: 10px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: rgba(16, 16, 18, 0.62);
+            backdrop-filter: blur(4px);
+            padding: 3px 8px;
+            border-radius: 6px;
+            pointer-events: none;
+            z-index: 2;
         }
 
         /* --- ЛАЙТБОКС --- */
         .lightbox {
             position: fixed;
             inset: 0;
-            background: #000;
+            background: rgba(6, 6, 8, 0.96);
             display: none;
             align-items: center;
             justify-content: center;
@@ -190,110 +240,133 @@
 
         .lightbox.active {
             display: flex;
-            animation: fadeIn 0.4s ease;
+            animation: fadeIn 0.25s ease;
         }
 
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
 
-        /* Контейнер для зума */
         .lightbox-img-container {
             max-width: 92vw;
-            max-height: 85vh;
+            max-height: 84vh;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            border-radius: 2px;
-            box-shadow: 0 0 100px rgba(0,0,0,0.8);
-            animation: cinematicIn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            border-radius: 4px;
+            box-shadow: 0 0 90px rgba(0, 0, 0, 0.85);
             cursor: zoom-in;
             position: relative;
         }
 
-        .lightbox-img-container.zoomed { cursor: zoom-out; }
+        .lightbox-img-container.zoomed {
+            cursor: zoom-out;
+        }
 
         .lightbox img {
             max-width: 100%;
-            max-height: 85vh;
+            max-height: 84vh;
             object-fit: contain;
             display: block;
             user-select: none;
             -webkit-user-drag: none;
-            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
             transform-origin: center center;
         }
 
-        /* Иконка лупы */
         .zoom-hint {
             position: absolute;
-            bottom: 90px;
+            bottom: 4px;
             left: 50%;
             transform: translateX(-50%);
-            color: rgba(255,255,255,0.5);
-            font-size: 0.8rem;
-            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.52);
+            font-size: 0.74rem;
+            letter-spacing: 0.5px;
             display: flex;
             align-items: center;
             gap: 5px;
             pointer-events: none;
-            transition: opacity 0.3s;
             z-index: 10;
+            white-space: nowrap;
         }
 
-        .zoom-hint svg { width: 16px; height: 16px; fill: currentColor; }
-
-        @keyframes cinematicIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
+        .zoom-hint svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
         }
 
         .lb-btn {
             position: absolute;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
             color: #fff;
-            width: 60px; height: 60px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            font-size: 1.6rem;
+            font-size: 1.55rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
             user-select: none;
             z-index: 10;
             backdrop-filter: blur(5px);
         }
 
-        .lb-btn:hover { background: var(--primary); border-color: var(--primary); transform: scale(1.1); }
+        .lb-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #141416;
+            transform: scale(1.08);
+        }
 
-        .lb-close { top: 20px; right: 20px; transform: none; }
-        .lb-close:hover { transform: scale(1.1); }
+        .lb-close {
+            top: 20px;
+            right: 20px;
+        }
 
-        .lb-prev { left: 30px; top: 50%; transform: translateY(-50%); }
-        .lb-next { right: 30px; top: 50%; transform: translateY(-50%); }
+        .lb-prev {
+            left: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
 
-        .lb-prev:hover, .lb-next:hover { transform: translateY(-50%) scale(1.1); }
+        .lb-next {
+            right: 28px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .lb-prev:hover, .lb-next:hover {
+            transform: translateY(-50%) scale(1.08);
+        }
 
         .lb-counter {
             position: absolute;
-            bottom: 30px; left: 50%;
+            bottom: 32px;
+            left: 50%;
             transform: translateX(-50%);
-            color: #d1d1d1;
-            font-size: 1rem;
-            letter-spacing: 2px;
-            background: rgba(0,0,0,0.6);
-            border: 1px solid rgba(197, 160, 89, 0.3);
-            padding: 8px 20px;
-            border-radius: 20px;
+            color: #EAE8E2;
+            font-size: 0.92rem;
+            letter-spacing: 1.5px;
+            background: rgba(16, 16, 18, 0.78);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            padding: 7px 18px;
+            border-radius: 999px;
             backdrop-filter: blur(5px);
+            white-space: nowrap;
         }
 
         /* --- НИЖНИЕ ССЫЛКИ --- */
         .bottom-links {
-            max-width: 1300px;
+            max-width: 1320px;
+            width: 100%;
             margin: 0 auto;
-            padding: 40px 20px 60px;
+            padding: 36px 20px 56px;
             text-align: center;
             border-top: 1px solid var(--border-color);
             position: relative;
@@ -305,77 +378,205 @@
             margin-top: 0;
         }
 
-        /* --- МЕДИА-ЗАПРОСЫ --- */
+        /* --- ПОДВАЛ --- */
+        footer {
+            text-align: center;
+            padding: 52px 20px;
+            background: #101012;
+            color: #A6A6AE;
+            font-size: 0.9rem;
+            border-top: 1px solid #232328;
+            position: relative;
+            z-index: 3;
+        }
 
+        footer p {
+            margin-bottom: 12px;
+        }
+
+        .contact-row {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        footer a.email-link {
+            color: #E3C482;
+            text-decoration: none;
+            transition: color 0.2s ease, border-color 0.2s ease;
+            border-bottom: 1px dotted rgba(227, 196, 130, 0.6);
+            padding-bottom: 2px;
+        }
+
+        footer a.email-link:hover {
+            color: #ffffff;
+            border-bottom-color: #ffffff;
+        }
+
+        .copy-email-btn {
+            background: rgba(197, 160, 89, 0.14);
+            color: #E3C482;
+            border: 1px solid rgba(197, 160, 89, 0.38);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+
+        .copy-email-btn:hover {
+            background: var(--primary);
+            color: #141416;
+            border-color: var(--primary);
+        }
+
+        footer .copyright {
+            margin-top: 26px;
+            font-size: 0.8rem;
+            color: #6B6B73;
+            line-height: 1.8;
+        }
+
+        /* --- МЕДИА-ЗАПРОСЫ --- */
         @media (max-width: 1024px) {
-            .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-            .gallery-hero h2 { font-size: 2.8rem; }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            }
         }
 
         @media (max-width: 768px) {
-            body { cursor: auto; }
-            .cursor-dot, .cursor-ring { display: none; }
-
-            .gallery-hero { padding: 40px 15px 30px; }
-            .gallery-hero h1 { font-size: 0.75rem; letter-spacing: 2px; }
-            .gallery-hero h2 { font-size: 2rem; letter-spacing: 1px; }
-            .gallery-subtitle { font-size: 0.8rem; letter-spacing: 2px; }
-            
-            .gallery-grid { 
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px; 
-                padding: 20px 10px 50px; 
+            body.custom-cursor-active,
+            body.custom-cursor-active a,
+            body.custom-cursor-active button,
+            body.custom-cursor-active .gallery-item {
+                cursor: auto;
             }
 
-            .gallery-item { border-radius: 6px; }
+            .cursor-dot, .cursor-ring {
+                display: none !important;
+            }
 
-            /* Лайтбокс для мобильных */
-            .lightbox { padding: 0; }
-            .lightbox-img-container { max-width: 100vw; max-height: 80vh; }
-            .lightbox img { max-height: 80vh; }
+            .gallery-hero {
+                padding: 38px 16px 28px;
+            }
+            .gallery-hero h1 {
+                font-size: 0.75rem;
+                letter-spacing: 2px;
+            }
+            .gallery-subtitle {
+                font-size: 0.8rem;
+                letter-spacing: 1.8px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+                padding: 20px 12px 48px;
+            }
+
+            .gallery-item,
+            .gallery-item.reveal-init {
+                opacity: 1 !important;
+                transform: none !important;
+                border-radius: 8px;
+            }
+
+            .gallery-item:hover img {
+                transform: none;
+            }
+
+            .lightbox {
+                padding: 0;
+            }
+            .lightbox-img-container {
+                max-width: 100vw;
+                max-height: 78vh;
+            }
+            .lightbox img {
+                max-height: 78vh;
+            }
 
             .lb-btn {
-                width: 50px; height: 50px; font-size: 1.4rem;
-                background: rgba(0,0,0,0.6); border-color: rgba(255,255,255,0.3);
+                width: 48px;
+                height: 48px;
+                font-size: 1.35rem;
+                background: rgba(16, 16, 18, 0.75);
+                border-color: rgba(255, 255, 255, 0.28);
             }
 
-            .lb-close { top: 15px; right: 15px; width: 40px; height: 40px; background: rgba(0,0,0,0.8); }
-            .lb-prev { left: 20%; bottom: 20px; top: auto; transform: none; }
-            .lb-next { right: 20%; bottom: 20px; top: auto; transform: none; }
-            .lb-prev:hover, .lb-next:hover { transform: scale(1.1); }
+            .lb-close {
+                top: 14px;
+                right: 14px;
+                width: 40px;
+                height: 40px;
+            }
+            .lb-prev {
+                left: 16%;
+                bottom: 20px;
+                top: auto;
+                transform: none;
+            }
+            .lb-next {
+                right: 16%;
+                bottom: 20px;
+                top: auto;
+                transform: none;
+            }
+            .lb-prev:hover, .lb-next:hover {
+                transform: scale(1.06);
+            }
 
-            .lb-counter { bottom: 25px; font-size: 0.85rem; padding: 6px 16px; background: rgba(0,0,0,0.8); }
-            
-            .zoom-hint { display: none; }
+            .lb-counter {
+                bottom: 24px;
+                font-size: 0.84rem;
+                padding: 6px 14px;
+            }
 
-            .gallery-item:hover img { transform: none; }
+            .zoom-hint {
+                display: none;
+            }
         }
 
         @media (max-width: 380px) {
-            .gallery-grid { grid-template-columns: 1fr; }
-            .gallery-hero h2 { font-size: 1.8rem; }
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
         }
     </style>
 </head>
 <body>
 
     <!-- Кастомный курсор -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
 
     <!-- ШАПКА -->
-    <div class="gallery-hero">
+    <header class="gallery-hero">
         <h1>Культурный духовно-просветительский центр «Ковчег»</h1>
         <h2>Большой концертный зал</h2>
         <p class="gallery-subtitle">Техническая фотогалерея</p>
+        <span class="gallery-meta">44 фотографии • Кликните по фото для просмотра и зума</span>
         <div class="nav-links">
             <a href="index_bkz.html" class="back-link">← Вернуться к техническому паспорту зала</a>
             <a href="index.html" class="back-link">← На главную (выбор зала)</a>
         </div>
-    </div>
+    </header>
 
     <!-- СЕТКА ФОТО -->
-    <div class="gallery-grid" id="galleryGrid"></div>
+    <main class="gallery-grid" id="galleryGrid"></main>
 
     <!-- НИЖНИЕ ССЫЛКИ -->
     <div class="bottom-links">
@@ -386,333 +587,377 @@
     </div>
 
     <!-- ЛАЙТБОКС -->
-    <div class="lightbox" id="lightbox">
-        <button class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
-        <button class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее">‹</button>
-        
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+        <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Закрыть">×</button>
+        <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущее">‹</button>
+
         <div class="lightbox-img-container" id="lbContainer">
             <img id="lbImage" src="" alt="">
         </div>
 
-        <button class="lb-btn lb-next" id="lbNext" aria-label="Следующее">›</button>
-        
-        <div class="zoom-hint" id="zoomHint">
-            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg>
-            Кликните для увеличения
-        </div>
+        <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующее">›</button>
 
         <div class="lb-counter" id="lbCounter"></div>
+
+        <div class="zoom-hint" id="zoomHint">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM12 10h-2v2H9v-2H7V9h2V7h1v2h2v1z"/></svg>
+            Клик или колесо мыши для увеличения
+        </div>
     </div>
 
+    <!-- ПОДВАЛ -->
+    <footer>
+        <p>По вопросам технического согласования обращайтесь к техническому директору</p>
+        <div class="contact-row">
+            <a class="email-link" href="mailto:kovcheg.teh.otdel@gmail.com">kovcheg.teh.otdel@gmail.com</a>
+            <button type="button" class="copy-email-btn" id="copyEmailBtn">Копировать</button>
+        </div>
+
+        <div class="copyright">
+            © 2026 Константин Леонидович Карманов<br>
+            Все права защищены.
+        </div>
+    </footer>
+
     <script>
-        const photos = [
-            "hall_pano_9774.jpg", "hall_108_007.jpg", "hall_110_009.jpg", "hall_113_012.jpg", "hall_078_032.jpg",
-            "hall_089_043.jpg", "hall_088_042.jpg", "hall_064_018.jpg", "hall_283_114.jpg", "hall_047_001.jpg",
-            "hall_079_033.jpg", "hall_083_037.jpg", "hall_085_039.jpg", "hall_050_004.jpg", "hall_063_017.jpg",
-            "hall_080_034.jpg", "hall_081_035.jpg", "hall_124_023.jpg", "hall_165_065.jpg", "hall_210_040.jpg",
-            "hall_211_041.jpg", "hall_212_042.jpg", "hall_216_046.jpg", "hall_276_106.jpg", "hall_279_109.jpg",
-            "hall_233_063.jpg", "hall_175_005.jpg", "hall_192_022.jpg", "hall_193_023.jpg", "hall_195_025.jpg",
-            "hall_201_031.jpg", "hall_208_038.jpg", "hall_218_048.jpg", "hall_243_073.jpg", "hall_255_085.jpg",
-            "hall_138_000.jpg", "hall_142_140.jpg", "hall_205_035.jpg", "hall_213_043.jpg", "hall_200_030.jpg",
-            "hall_186_016.jpg", "hall_188_018.jpg", "hall_046_003.jpg", "hall_284_9261.jpg"
-        ];
-
-        const basePath = "photos_bkz_web/";
-        const grid = document.getElementById("galleryGrid");
-        const lightbox = document.getElementById("lightbox");
-        const lbImage = document.getElementById("lbImage");
-        const lbContainer = document.getElementById("lbContainer");
-        const lbCounter = document.getElementById("lbCounter");
-        let currentIndex = 0;
-
-        // Переменные для зума
-        let zoomLevel = 1;
-        const zoomSteps = [1, 1.5, 2, 3, 4]; // Многоступенчатый зум
-        let zoomIndex = 0;
-        
-        // Переменные для пинч-зума
-        let initialDistance = 0;
-        let initialScale = 1;
-
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
-
-        // 1. Кастомный курсор
-        if (!isMobile) {
-            const cursorDot = document.getElementById('cursorDot');
-            const cursorRing = document.getElementById('cursorRing');
-            cursorDot.style.display = 'block';
-            cursorRing.style.display = 'block';
-            
-            let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
-
-            document.addEventListener('mousemove', (e) => {
-                mouseX = e.clientX; mouseY = e.clientY;
-                cursorDot.style.left = mouseX + 'px';
-                cursorDot.style.top = mouseY + 'px';
-            });
-
-            function animateRing() {
-                ringX += (mouseX - ringX) * 0.15;
-                ringY += (mouseY - ringY) * 0.15;
-                cursorRing.style.left = ringX + 'px';
-                cursorRing.style.top = ringY + 'px';
-                requestAnimationFrame(animateRing);
-            }
-            animateRing();
-        }
-
-        // 2. Построение сетки
-        photos.forEach((file, i) => {
-            const item = document.createElement("div");
-            item.className = "gallery-item";
-            
-            const img = document.createElement("img");
-            img.src = basePath + file;
-            img.alt = "Фото зала " + (i + 1);
-            img.loading = "lazy";
-            item.appendChild(img);
-            
-            if (!isMobile) {
-                const cursorRing = document.getElementById('cursorRing');
-                item.addEventListener('mouseenter', () => cursorRing.classList.add('hover'));
-                item.addEventListener('mouseleave', () => cursorRing.classList.remove('hover'));
-                
-                item.addEventListener('mousemove', (e) => {
-                    const rect = item.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    const moveX = (x - centerX) / centerX * 10;
-                    const moveY = (y - centerY) / centerY * 10;
-                    img.style.transform = `scale(1.1) translate(${moveX}px, ${moveY}px)`;
-                });
-                
-                item.addEventListener('mouseleave', () => {
-                    img.style.transform = 'scale(1) translate(0, 0)';
-                });
-            }
-            
-            item.addEventListener("click", () => openLightbox(i));
-            grid.appendChild(item);
-        });
-
-        // 3. Анимация появления при скролле
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
-                if (entry.isIntersecting) {
+        document.addEventListener('DOMContentLoaded', () => {
+            const copyBtn = document.getElementById("copyEmailBtn");
+            const emailText = "kovcheg.teh.otdel@gmail.com";
+            if (copyBtn) {
+                copyBtn.addEventListener("click", async () => {
+                    const originalLabel = "Копировать";
+                    try {
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(emailText);
+                        } else {
+                            const tempInput = document.createElement("input");
+                            tempInput.value = emailText;
+                            document.body.appendChild(tempInput);
+                            tempInput.select();
+                            document.execCommand("copy");
+                            document.body.removeChild(tempInput);
+                        }
+                        copyBtn.textContent = "Скопировано";
+                    } catch (_) {
+                        copyBtn.textContent = "Не удалось";
+                    }
                     setTimeout(() => {
-                        entry.target.classList.add('revealed');
-                    }, index * 50);
-                    observer.unobserve(entry.target);
+                        copyBtn.textContent = originalLabel;
+                    }, 1800);
+                });
+            }
+
+            const photos = [
+                "hall_pano_9774.jpg", "hall_108_007.jpg", "hall_110_009.jpg", "hall_113_012.jpg", "hall_078_032.jpg",
+                "hall_089_043.jpg", "hall_088_042.jpg", "hall_064_018.jpg", "hall_283_114.jpg", "hall_047_001.jpg",
+                "hall_079_033.jpg", "hall_083_037.jpg", "hall_085_039.jpg", "hall_050_004.jpg", "hall_063_017.jpg",
+                "hall_080_034.jpg", "hall_081_035.jpg", "hall_124_023.jpg", "hall_165_065.jpg", "hall_210_040.jpg",
+                "hall_211_041.jpg", "hall_212_042.jpg", "hall_216_046.jpg", "hall_276_106.jpg", "hall_279_109.jpg",
+                "hall_233_063.jpg", "hall_175_005.jpg", "hall_192_022.jpg", "hall_193_023.jpg", "hall_195_025.jpg",
+                "hall_201_031.jpg", "hall_208_038.jpg", "hall_218_048.jpg", "hall_243_073.jpg", "hall_255_085.jpg",
+                "hall_138_000.jpg", "hall_142_140.jpg", "hall_205_035.jpg", "hall_213_043.jpg", "hall_200_030.jpg",
+                "hall_186_016.jpg", "hall_188_018.jpg", "hall_046_003.jpg", "hall_284_9261.jpg"
+            ];
+
+            const basePath = "photos_bkz_web/";
+            const grid = document.getElementById("galleryGrid");
+            const lightbox = document.getElementById("lightbox");
+            const lbImage = document.getElementById("lbImage");
+            const lbContainer = document.getElementById("lbContainer");
+            const lbCounter = document.getElementById("lbCounter");
+            const cursorDot = document.getElementById("cursorDot");
+            const cursorRing = document.getElementById("cursorRing");
+
+            let currentIndex = 0;
+            let zoomLevel = 1;
+            const zoomSteps = [1, 1.5, 2, 3, 4];
+            let zoomIndex = 0;
+
+            let initialDistance = 0;
+            let initialScale = 1;
+
+            const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            // 1. Кастомный курсор (только для ПК)
+            if (!isTouchDevice && !prefersReducedMotion && cursorDot && cursorRing) {
+                document.body.classList.add("custom-cursor-active");
+                cursorDot.style.display = "block";
+                cursorRing.style.display = "block";
+
+                let mouseX = -100, mouseY = -100, ringX = -100, ringY = -100;
+
+                document.addEventListener("mousemove", (e) => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                    cursorDot.style.left = mouseX + "px";
+                    cursorDot.style.top = mouseY + "px";
+                });
+
+                function animateRing() {
+                    ringX += (mouseX - ringX) * 0.16;
+                    ringY += (mouseY - ringY) * 0.16;
+                    cursorRing.style.left = ringX + "px";
+                    cursorRing.style.top = ringY + "px";
+                    requestAnimationFrame(animateRing);
                 }
+                animateRing();
+
+                document.querySelectorAll("a, button").forEach(el => {
+                    el.addEventListener("mouseenter", () => cursorRing.classList.add("hover"));
+                    el.addEventListener("mouseleave", () => cursorRing.classList.remove("hover"));
+                });
+            }
+
+            // 2. Построение сетки
+            photos.forEach((file, i) => {
+                const item = document.createElement("div");
+                item.className = "gallery-item";
+                if (!isTouchDevice && !prefersReducedMotion) {
+                    item.classList.add("reveal-init");
+                }
+
+                const img = document.createElement("img");
+                img.src = basePath + file;
+                img.alt = "Большой зал — фото " + (i + 1);
+                img.loading = i < 8 ? "eager" : "lazy";
+                item.appendChild(img);
+
+                const numBadge = document.createElement("span");
+                numBadge.className = "photo-num-badge";
+                numBadge.textContent = "#" + (i + 1);
+                item.appendChild(numBadge);
+
+                if (!isTouchDevice && !prefersReducedMotion && cursorRing) {
+                    item.addEventListener("mouseenter", () => cursorRing.classList.add("hover"));
+                    item.addEventListener("mouseleave", () => {
+                        cursorRing.classList.remove("hover");
+                        img.style.transform = "scale(1) translate(0, 0)";
+                    });
+
+                    item.addEventListener("mousemove", (e) => {
+                        const rect = item.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        const moveX = ((x - rect.width / 2) / (rect.width / 2)) * 8;
+                        const moveY = ((y - rect.height / 2) / (rect.height / 2)) * 8;
+                        img.style.transform = `scale(1.08) translate(${moveX}px, ${moveY}px)`;
+                    });
+                }
+
+                item.addEventListener("click", () => openLightbox(i));
+                grid.appendChild(item);
             });
-        }, { threshold: 0.1 });
 
-        document.querySelectorAll('.gallery-item').forEach(item => {
-            observer.observe(item);
-        });
-
-        // 4. Лайтбокс
-        function openLightbox(index) {
-            currentIndex = index;
-            updateLightbox();
-            lightbox.classList.add("active");
-            document.body.style.overflow = "hidden";
-            resetZoom();
-        }
-
-        function closeLightbox() {
-            lightbox.classList.remove("active");
-            document.body.style.overflow = "";
-            resetZoom();
-        }
-
-        function updateLightbox() {
-            lbImage.src = basePath + photos[currentIndex];
-            lbCounter.textContent = (currentIndex + 1) + " / " + photos.length;
-            resetZoom();
-        }
-
-        function nextPhoto() {
-            currentIndex = (currentIndex + 1) % photos.length;
-            updateLightbox();
-        }
-
-        function prevPhoto() {
-            currentIndex = (currentIndex - 1 + photos.length) % photos.length;
-            updateLightbox();
-        }
-
-        // 5. УЛУЧШЕННЫЙ ЗУМ
-        function resetZoom() {
-            zoomIndex = 0;
-            zoomLevel = 1;
-            lbImage.style.transform = `scale(1)`;
-            lbImage.style.transformOrigin = 'center center';
-            lbContainer.classList.remove('zoomed');
-        }
-
-        function toggleZoom(e) {
-            if (e.target.closest('.lb-btn') || e.target.closest('.lb-counter')) return;
-            
-            // Циклический перебор ступеней зума
-            zoomIndex = (zoomIndex + 1) % zoomSteps.length;
-            zoomLevel = zoomSteps[zoomIndex];
-            
-            if (zoomLevel === 1) {
-                resetZoom();
-            } else {
-                // Вычисляем точку клика для фокусировки
-                const rect = lbContainer.getBoundingClientRect();
-                const x = (e.clientX - rect.left) / rect.width * 100;
-                const y = (e.clientY - rect.top) / rect.height * 100;
-                
-                lbImage.style.transformOrigin = `${x}% ${y}%`;
-                lbImage.style.transform = `scale(${zoomLevel})`;
-                lbContainer.classList.add('zoomed');
-            }
-        }
-
-        lbContainer.addEventListener('click', toggleZoom);
-
-        // Зум колесиком мыши на ПК
-        if (!isMobile) {
-            lbContainer.addEventListener('wheel', (e) => {
-                e.preventDefault();
-                if (e.deltaY < 0) {
-                    // Колесико вверх - увеличиваем
-                    if (zoomIndex < zoomSteps.length - 1) {
-                        zoomIndex++;
-                        zoomLevel = zoomSteps[zoomIndex];
-                        lbImage.style.transform = `scale(${zoomLevel})`;
-                        lbContainer.classList.add('zoomed');
-                    }
-                } else {
-                    // Колесико вниз - уменьшаем
-                    if (zoomIndex > 0) {
-                        zoomIndex--;
-                        zoomLevel = zoomSteps[zoomIndex];
-                        lbImage.style.transform = `scale(${zoomLevel})`;
-                        if (zoomLevel === 1) resetZoom();
-                    }
-                }
-            }, { passive: false });
-        }
-
-        // Двойной тап для мобильных
-        let lastTap = 0;
-        lbContainer.addEventListener('touchend', (e) => {
-            const currentTime = new Date().getTime();
-            const tapLength = currentTime - lastTap;
-            if (tapLength < 300 && tapLength > 0) {
-                e.preventDefault();
-                toggleZoom(e);
-            }
-            lastTap = currentTime;
-        });
-
-        // 6. ПИНЧ-ЗУМ (Щипок) для мобильных
-        lbContainer.addEventListener('touchstart', (e) => {
-            if (e.touches.length === 2) {
-                e.preventDefault();
-                initialDistance = Math.hypot(
-                    e.touches[0].pageX - e.touches[1].pageX,
-                    e.touches[0].pageY - e.touches[1].pageY
-                );
-                initialScale = zoomLevel;
-            }
-        }, { passive: false });
-
-        lbContainer.addEventListener('touchmove', (e) => {
-            if (e.touches.length === 2) {
-                e.preventDefault();
-                const currentDistance = Math.hypot(
-                    e.touches[0].pageX - e.touches[1].pageX,
-                    e.touches[0].pageY - e.touches[1].pageY
-                );
-                
-                // Вычисляем новый масштаб
-                let newScale = initialScale * (currentDistance / initialDistance);
-                
-                // Ограничиваем масштаб от 1 до 4
-                newScale = Math.max(1, Math.min(4, newScale));
-                
-                zoomLevel = newScale;
-                lbImage.style.transform = `scale(${newScale})`;
-                
-                if (newScale > 1) {
-                    lbContainer.classList.add('zoomed');
-                } else {
-                    lbContainer.classList.remove('zoomed');
-                }
-            }
-        }, { passive: false });
-
-        lbContainer.addEventListener('touchend', (e) => {
-            if (e.touches.length < 2) {
-                // Синхронизируем zoomIndex с текущим zoomLevel
-                if (zoomLevel === 1) {
-                    zoomIndex = 0;
-                } else {
-                    // Находим ближайшую ступень
-                    let closest = 0;
-                    let minDiff = Infinity;
-                    zoomSteps.forEach((step, i) => {
-                        const diff = Math.abs(step - zoomLevel);
-                        if (diff < minDiff) {
-                            minDiff = diff;
-                            closest = i;
+            // 3. Появление карточек при скролле
+            if (!isTouchDevice && !prefersReducedMotion && "IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("revealed");
+                            observer.unobserve(entry.target);
                         }
                     });
-                    zoomIndex = closest;
+                }, { threshold: 0.05 });
+
+                document.querySelectorAll(".gallery-item.reveal-init").forEach(item => observer.observe(item));
+            }
+
+            // 4. Предзагрузка соседних кадров лайтбокса
+            function preloadNeighbor(index) {
+                if (!photos.length) return;
+                const nextIdx = (index + 1) % photos.length;
+                const prevIdx = (index - 1 + photos.length) % photos.length;
+                [nextIdx, prevIdx].forEach(idx => {
+                    const preImg = new Image();
+                    preImg.src = basePath + photos[idx];
+                });
+            }
+
+            // 5. Лайтбокс
+            function openLightbox(index) {
+                currentIndex = index;
+                updateLightbox();
+                lightbox.classList.add("active");
+                document.body.style.overflow = "hidden";
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove("active");
+                document.body.style.overflow = "";
+                resetZoom();
+            }
+
+            function updateLightbox() {
+                const fileName = photos[currentIndex];
+                lbImage.src = basePath + fileName;
+                lbImage.alt = "Большой зал — фото " + (currentIndex + 1);
+                lbCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
+                resetZoom();
+                preloadNeighbor(currentIndex);
+            }
+
+            function nextPhoto() {
+                currentIndex = (currentIndex + 1) % photos.length;
+                updateLightbox();
+            }
+
+            function prevPhoto() {
+                currentIndex = (currentIndex - 1 + photos.length) % photos.length;
+                updateLightbox();
+            }
+
+            // 6. Зум
+            function resetZoom() {
+                zoomIndex = 0;
+                zoomLevel = 1;
+                lbImage.style.transform = "scale(1)";
+                lbImage.style.transformOrigin = "center center";
+                lbContainer.classList.remove("zoomed");
+            }
+
+            function toggleZoom(e) {
+                if (e.target.closest(".lb-btn") || e.target.closest(".lb-counter")) return;
+
+                zoomIndex = (zoomIndex + 1) % zoomSteps.length;
+                zoomLevel = zoomSteps[zoomIndex];
+
+                if (zoomLevel === 1) {
+                    resetZoom();
+                } else {
+                    const rect = lbContainer.getBoundingClientRect();
+                    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                    lbImage.style.transformOrigin = `${x}% ${y}%`;
+                    lbImage.style.transform = `scale(${zoomLevel})`;
+                    lbContainer.classList.add("zoomed");
                 }
             }
-        });
 
-        // 7. НАВИГАЦИЯ И СВАЙПЫ
-        document.getElementById("lbClose").addEventListener("click", closeLightbox);
-        document.getElementById("lbNext").addEventListener("click", nextPhoto);
-        document.getElementById("lbPrev").addEventListener("click", prevPhoto);
+            if (lbContainer) {
+                lbContainer.addEventListener("click", toggleZoom);
 
-        lightbox.addEventListener("click", (e) => {
-            if (e.target === lightbox) closeLightbox();
-        });
+                if (!isTouchDevice) {
+                    lbContainer.addEventListener("wheel", (e) => {
+                        e.preventDefault();
+                        if (e.deltaY < 0 && zoomIndex < zoomSteps.length - 1) {
+                            zoomIndex++;
+                            zoomLevel = zoomSteps[zoomIndex];
+                            lbImage.style.transform = `scale(${zoomLevel})`;
+                            lbContainer.classList.add("zoomed");
+                        } else if (e.deltaY > 0 && zoomIndex > 0) {
+                            zoomIndex--;
+                            zoomLevel = zoomSteps[zoomIndex];
+                            if (zoomLevel === 1) {
+                                resetZoom();
+                            } else {
+                                lbImage.style.transform = `scale(${zoomLevel})`;
+                            }
+                        }
+                    }, { passive: false });
+                }
 
-        document.addEventListener("keydown", (e) => {
-            if (!lightbox.classList.contains("active")) return;
-            if (e.key === "Escape") closeLightbox();
-            if (e.key === "ArrowRight") nextPhoto();
-            if (e.key === "ArrowLeft") prevPhoto();
-        });
+                let lastTap = 0;
+                lbContainer.addEventListener("touchend", (e) => {
+                    const now = Date.now();
+                    if (now - lastTap < 300 && now - lastTap > 0) {
+                        e.preventDefault();
+                        toggleZoom(e);
+                    }
+                    lastTap = now;
+                });
 
-        let touchStartX = 0;
-        let touchEndX = 0;
+                lbContainer.addEventListener("touchstart", (e) => {
+                    if (e.touches.length === 2) {
+                        e.preventDefault();
+                        initialDistance = Math.hypot(
+                            e.touches[0].pageX - e.touches[1].pageX,
+                            e.touches[0].pageY - e.touches[1].pageY
+                        );
+                        initialScale = zoomLevel;
+                    }
+                }, { passive: false });
 
-        lightbox.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-        }, { passive: true });
+                lbContainer.addEventListener("touchmove", (e) => {
+                    if (e.touches.length === 2 && initialDistance > 0) {
+                        e.preventDefault();
+                        const currentDistance = Math.hypot(
+                            e.touches[0].pageX - e.touches[1].pageX,
+                            e.touches[0].pageY - e.touches[1].pageY
+                        );
+                        const newScale = Math.max(1, Math.min(4, initialScale * (currentDistance / initialDistance)));
+                        zoomLevel = newScale;
+                        lbImage.style.transform = `scale(${newScale})`;
+                        lbContainer.classList.toggle("zoomed", newScale > 1);
+                    }
+                }, { passive: false });
 
-        lightbox.addEventListener('touchend', (e) => {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-        }, { passive: true });
-
-        function handleSwipe() {
-            // Отключаем свайп, если фото увеличено (чтобы можно было перемещаться по фото)
-            if (zoomLevel > 1) return;
-            
-            const swipeThreshold = 50;
-            const diff = touchStartX - touchEndX;
-
-            if (diff > swipeThreshold) {
-                nextPhoto();
-            } else if (diff < -swipeThreshold) {
-                prevPhoto();
+                lbContainer.addEventListener("touchend", (e) => {
+                    if (e.touches.length < 2) {
+                        initialDistance = 0;
+                        if (zoomLevel <= 1.05) {
+                            resetZoom();
+                        } else {
+                            let closest = 1;
+                            let minDiff = Infinity;
+                            zoomSteps.forEach((step, idx) => {
+                                const diff = Math.abs(step - zoomLevel);
+                                if (diff < minDiff) {
+                                    minDiff = diff;
+                                    closest = idx;
+                                }
+                            });
+                            zoomIndex = closest;
+                            zoomLevel = zoomSteps[zoomIndex];
+                            lbImage.style.transform = `scale(${zoomLevel})`;
+                        }
+                    }
+                });
             }
-        }
+
+            // 7. Навигация и свайпы
+            const closeBtn = document.getElementById("lbClose");
+            const nextBtn = document.getElementById("lbNext");
+            const prevBtn = document.getElementById("lbPrev");
+
+            if (closeBtn) closeBtn.addEventListener("click", closeLightbox);
+            if (nextBtn) nextBtn.addEventListener("click", nextPhoto);
+            if (prevBtn) prevBtn.addEventListener("click", prevPhoto);
+
+            if (lightbox) {
+                lightbox.addEventListener("click", (e) => {
+                    if (e.target === lightbox) closeLightbox();
+                });
+
+                let touchStartX = 0;
+                let touchEndX = 0;
+
+                lightbox.addEventListener("touchstart", (e) => {
+                    if (e.touches.length === 1) {
+                        touchStartX = e.changedTouches[0].screenX;
+                        touchEndX = touchStartX;
+                    }
+                }, { passive: true });
+
+                lightbox.addEventListener("touchend", (e) => {
+                    if (zoomLevel > 1 || e.touches.length > 0) return;
+                    touchEndX = e.changedTouches[0].screenX;
+                    const diff = touchStartX - touchEndX;
+                    if (diff > 50) nextPhoto();
+                    else if (diff < -50) prevPhoto();
+                }, { passive: true });
+            }
+
+            document.addEventListener("keydown", (e) => {
+                if (!lightbox || !lightbox.classList.contains("active")) return;
+                if (e.key === "Escape") closeLightbox();
+                if (e.key === "ArrowRight") nextPhoto();
+                if (e.key === "ArrowLeft") prevPhoto();
+            });
+        });
     </script>
-	<!-- Поиск по техническим документам -->
-<script src="search.js" defer></script>
+
+    <!-- Поиск по техническим документам -->
+    <script src="search.js" defer></script>
 </body>
 </html>
